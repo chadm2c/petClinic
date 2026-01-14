@@ -6,51 +6,49 @@ A full‑stack **Spring Boot microservices** implementation inspired by the clas
 
 ## 🚀 Project Overview
 
-The PetClinic Microservices project is designed to showcase **real‑world backend architecture patterns** using Spring Boot. The monolithic PetClinic domain is decomposed into multiple services, each responsible for a specific business capability. A frontend application consumes these services through an API Gateway, providing a complete end‑to‑end system.
+The PetClinic Microservices project is designed to showcase **real‑world backend architecture patterns** using Spring Boot. The monolithic PetClinic domain is decomposed into multiple services, each responsible for a specific business capability. A frontend application consumes these services through an API Gateway – centralized Swagger/OpenAPI documentation for routed endpoints
 
 ---
 
-## 🧱 Architecture
+## 📘 API Documentation (Swagger)
 
-The system follows a **microservices architecture**:
+Each service exposes interactive API documentation using **Swagger UI (OpenAPI 3)**, allowing easy testing and exploration of endpoints.
 
-* **API Gateway** – Central entry point for all client requests
-* **Auth Service** – Handles authentication and authorization
-* **Owners Service** – Manages pet owners data
-* **Pets Service** – Manages pets and related information
-* **Visits Service** – Manages veterinary visits
-* **Frontend UI** – Web interface for interacting with the system
+### OAuth2 Security Integration
 
-Each backend service is independently deployable and communicates via REST APIs.
+Swagger UI is secured using **OAuth2 with PKCE (Proof Key for Code Exchange)**. Authentication is performed via the **Swagger OAuth2 client** (swagger-client), enabling users to log in securely and obtain access tokens without exposing client secrets.
+
+This setup allows developers to authenticate through the OAuth authorization flow directly from Swagger UI and test protected endpoints in a secure, production‑like manner.
+
+### Swagger URLs (default ports)
+
+* **Owners Service**: `http://localhost:8081/swagger-ui/index.html`
+* **Pets Service**: `http://localhost:8082/swagger-ui/index.html`
+* **Visits Service**: `http://localhost:8083/swagger-ui/index.html`
+* **API Gateway**: `http://localhost:8080/swagger-ui.html`
+
+## 🔐 Authentication & Authorization
+
+The Auth Service uses in-memory users for development and demonstration purposes.
+
+| Username  | Password | Role      |
+| --------- | -------- | --------- |
+| admin     | adminpw  | ADMIN     |
+| vet       | vetpw    | VET       |
+| reception | receppw  | RECEPTION |
+
+Each role has different capabilities and access levels across the system.
+You may authenticate using any of these users depending on the functionality you want to test.
+
+This setup simplifies local development while still demonstrating:
+
+* Role-Based Access Control (RBAC)
+
+* OAuth2 Authorization Code flow with PKCE
+
+* Secured Swagger UI using the Swagger OAuth2 client
 
 ---
-
-## 🛠️ Tech Stack
-
-### Backend
-
-* **Spring Boot** (Microservices)
-* **Kotlin**
-* **Spring Web (REST APIs)**
-* **Spring Security** (Authentication & Authorization)
-* **JPA / Hibernate**
-* **PostgreSql** (per service)
-
-### Frontend
-
-* **React**
-* **TypeScript**
-* **REST API Integration**
-
-### Infrastructure & Tooling
-
-* **API Gateway** (Spring‑based)
-* **
-* **Maven**
-
----
-
-## ✨ Features
 
 * Modular microservices with clear domain boundaries
 * Centralized API Gateway for routing and security
@@ -88,7 +86,7 @@ This project was built to:
 
 * Service discovery (e.g., Eureka / Consul)
 * Centralized configuration (Spring Cloud Config)
-* Containerized with Docker
+* Containerizing with Docker
 * CI/CD pipeline
 * Enhanced frontend UX
 
