@@ -146,7 +146,7 @@ const PetForm: React.FC<Props> = ({ ownerId, pet, onSuccess }) => {
   ];
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form onSubmit={handleSubmit} className="max-w-xl w-full mx-auto space-y-6">
       <div className="space-y-4">
         {/* Pet Name */}
         <div>

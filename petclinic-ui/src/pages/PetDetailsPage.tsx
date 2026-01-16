@@ -31,7 +31,16 @@ export default function PetDetailsPage() {
       setLoading(true);
       setError(null);
       const petData = await fetchPetDetails(Number(petId));
-      setData(petData);
+
+      let visitsForPet = petData.visits || [];
+      if (!visitsForPet || visitsForPet.length === 0) {
+        const allVisits = await apiFetch("/visits");
+        visitsForPet = (allVisits || []).filter(
+          (v: any) => v.petId === Number(petId),
+        ).map((v: any) => ({ id: v.id, visitDate: v.visitDate, description: v.description }));
+      }
+
+      setData({ ...petData, visits: visitsForPet });
     } catch (err: any) {
       setError(err.message);
     } finally {
@@ -439,6 +448,7 @@ export default function PetDetailsPage() {
           isOpen={showAddVisitModal}
           onClose={() => setShowAddVisitModal(false)}
           title={`Schedule Visit for ${data.name}`}
+          size="large"
         >
           <VisitForm petId={data.id} onSuccess={handleAddVisitSuccess} />
         </GlassModal>
@@ -448,6 +458,7 @@ export default function PetDetailsPage() {
           isOpen={showEditPetModal}
           onClose={() => setShowEditPetModal(false)}
           title={`Edit ${data.name}'s Information`}
+          size="large"
         >
           <PetForm
             ownerId={data.owner.id}
@@ -461,6 +472,7 @@ export default function PetDetailsPage() {
           isOpen={!!editingVisit}
           onClose={() => setEditingVisit(null)}
           title="Edit Visit Record"
+          size="large"
         >
           {editingVisit && (
             <VisitForm

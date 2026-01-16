@@ -179,7 +179,7 @@ const OwnerForm: React.FC<Props> = ({ owner, onSuccess }) => {
   ];
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form onSubmit={handleSubmit} className="max-w-xl w-full mx-auto space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {formFields.map((field) => (
           <div

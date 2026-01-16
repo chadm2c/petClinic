@@ -210,15 +210,6 @@ export default function VisitsPage() {
       <PageLayout
         title="All Visits"
         subtitle={`Managing ${visits.length} visit records`}
-        actions={
-          <button
-            onClick={() => setShowCreateModal(true)}
-            className="btn-primary flex items-center space-x-2"
-          >
-            <span>📋</span>
-            <span>Schedule Visit</span>
-          </button>
-        }
       >
         <div className="space-y-6">
           {/* Search and Filter Bar */}
@@ -398,12 +389,6 @@ export default function VisitsPage() {
                   <p className="text-white/70 text-lg mb-4">
                     No visits scheduled yet
                   </p>
-                  <button
-                    onClick={() => setShowCreateModal(true)}
-                    className="btn-primary"
-                  >
-                    Schedule First Visit
-                  </button>
                 </>
               )}
             </div>
@@ -456,6 +441,7 @@ export default function VisitsPage() {
           isOpen={!!editingVisit}
           onClose={() => setEditingVisit(null)}
           title="Edit Visit"
+          size="large"
         >
           {editingVisit && (
             <VisitForm

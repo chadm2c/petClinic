@@ -359,6 +359,7 @@ export default function OwnerDetailsPage() {
           isOpen={showAddPetModal}
           onClose={() => setShowAddPetModal(false)}
           title="Add New Pet"
+          size="large"
         >
           <PetForm ownerId={data.id} onSuccess={handleAddPetSuccess} />
         </GlassModal>
@@ -375,6 +376,7 @@ export default function OwnerDetailsPage() {
               ? `Schedule Visit for ${selectedPetForVisit.name}`
               : "Schedule Visit"
           }
+          size="large"
         >
           {selectedPetForVisit && (
             <VisitForm

@@ -164,7 +164,7 @@ const VisitForm: React.FC<Props> = ({ petId, visit, onSuccess }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+      <form onSubmit={handleSubmit} className="max-w-xl w-full mx-auto space-y-6 bg-white/5 border border-white/10 rounded-2xl p-6 shadow-lg shadow-black/20">
       <div className="space-y-4">
         {/* Visit Date */}
         <div>

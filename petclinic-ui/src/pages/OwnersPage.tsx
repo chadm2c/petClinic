@@ -261,6 +261,7 @@ export default function OwnersPage() {
           isOpen={showCreateModal}
           onClose={() => setShowCreateModal(false)}
           title="Add New Owner"
+          size="large"
         >
           <OwnerForm onSuccess={handleCreateSuccess} />
         </GlassModal>
@@ -270,6 +271,7 @@ export default function OwnersPage() {
           isOpen={!!editingOwner}
           onClose={() => setEditingOwner(null)}
           title="Edit Owner"
+          size="large"
         >
           {editingOwner && (
             <OwnerForm owner={editingOwner} onSuccess={handleEditSuccess} />
