@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: owners-docs
+          uri: http://owners-service:8081
+          predicates: [ "Path=/owners/v3/api-docs/**" ]
+          filters: [ "RewritePath=/owners/v3/api-docs/(?<segment>/?.*), /v3/api-docs/${segment}" ]
+        - id: owners-service
+          uri: lb://owners-service
+          predicates: [ "Path=/owners/**" ]
+          filters: [ "TokenRelay" ]
+        - id: pets-docs
+          uri: http://pets-service:8082
+          predicates: [ "Path=/pets/v3/api-docs/**" ]
+          filters: [ "RewritePath=/pets/v3/api-docs/(?<segment>/?.*), /v3/api-docs/${segment}" ]
+        - id: pets-service
+          uri: lb://pets-service
+          predicates: [ "Path=/pets,/pets/**" ]
+          filters: [ "TokenRelay" ]
+        - id: visits-docs
+          uri: http://visits-service:8083
+          predicates: [ "Path=/visits/v3/api-docs/**" ]
+          filters: [ "RewritePath=/visits/v3/api-docs/(?<segment>/?.*), /v3/api-docs/${segment}" ]
+        - id: visits-service
+          uri: lb://visits-service
+          predicates: [ "Path=/visits,/visits/**" ]
+          filters: [ "TokenRelay" ]
+        - id: owners-health
+          uri: http://owners-service:8081
+          predicates: [ "Path=/health/owners" ]
+          filters: [ "SetPath=/actuator/health" ]
+        - id: pets-health
+          uri: http://pets-service:8082
+          predicates: [ "Path=/health/pets" ]
+          filters: [ "SetPath=/actuator/health" ]
+        - id: visits-health
+          uri: http://visits-service:8083
+          predicates: [ "Path=/health/visits" ]
+          filters: [ "SetPath=/actuator/health" ]
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://auth-service:8084/oauth2/jwks
+server:
+  port: 8080
