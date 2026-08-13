@@ -19,7 +19,7 @@ class PetAggregationController(
         // Get pet information
         val petMono = webClient
             .get()
-            .uri("http://localhost:8082/pets/{id}", petId)
+            .uri("http://pets-service/pets/{id}", petId)
             .retrieve()
             .onStatus({ it.is4xxClientError || it.is5xxServerError }) { response ->
                 when (response.statusCode()) {
@@ -38,7 +38,7 @@ class PetAggregationController(
             // Get owner information
             val ownerMono = webClient
                 .get()
-                .uri("http://localhost:8081/owners/{id}", pet.ownerId)
+                .uri("http://owners-service/owners/{id}", pet.ownerId)
                 .retrieve()
                 .onStatus({ it.is4xxClientError || it.is5xxServerError }) { response ->
                     // If owner service fails, return a default owner
@@ -60,7 +60,7 @@ class PetAggregationController(
             // Get visits for this pet
             val visitsMono = webClient
                 .get()
-                .uri("http://localhost:8083/visits?petId={petId}", pet.id)
+                .uri("http://visits-service/visits?petId={petId}", pet.id)
                 .retrieve()
                 .onStatus({ it.is4xxClientError || it.is5xxServerError }) { response ->
                     // If visits service fails, just return empty list

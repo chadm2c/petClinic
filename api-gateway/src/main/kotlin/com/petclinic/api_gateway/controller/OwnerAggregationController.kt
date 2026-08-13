@@ -19,7 +19,7 @@ class OwnerAggregationController(
         // Get owner information
         val ownerMono = webClient
             .get()
-            .uri("http://localhost:8081/owners/{id}", ownerId)
+            .uri("http://owners-service/owners/{id}", ownerId)
             .retrieve()
             .onStatus({ it.is4xxClientError || it.is5xxServerError }) { response ->
                 when (response.statusCode()) {
@@ -36,7 +36,7 @@ class OwnerAggregationController(
         // Get pets for this owner
         val petsMono = webClient
             .get()
-            .uri("http://localhost:8082/pets?ownerId={ownerId}", ownerId)
+            .uri("http://pets-service/pets?ownerId={ownerId}", ownerId)
             .retrieve()
             .onStatus({ it.is4xxClientError || it.is5xxServerError }) { response ->
                 // If pets service fails, just log and continue with empty list

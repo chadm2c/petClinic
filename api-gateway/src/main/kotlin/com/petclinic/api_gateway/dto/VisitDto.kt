@@ -5,6 +5,6 @@ import java.time.LocalDate
 data class VisitDto(
     val id: Long,
     val petId: Long,
-    val date: LocalDate,
+    val visitDate: LocalDate,
     val description: String
 )

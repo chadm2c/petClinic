@@ -4,6 +4,7 @@ import com.nimbusds.jose.jwk.JWKSet
 import com.nimbusds.jose.jwk.RSAKey
 import com.nimbusds.jose.jwk.source.JWKSource
 import com.nimbusds.jose.proc.SecurityContext
+import org.springframework.beans.factory.annotation.Value
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.core.annotation.Order
@@ -122,9 +123,11 @@ class AuthorizationServerConfig {
     }
 
     @Bean
-    fun authorizationServerSettings(): AuthorizationServerSettings =
+    fun authorizationServerSettings(
+        @Value("\${oauth2.issuer}") issuer: String
+    ): AuthorizationServerSettings =
         AuthorizationServerSettings.builder()
-            .issuer("http://localhost:8084")
+            .issuer(issuer)
             .build()
 
     @Bean

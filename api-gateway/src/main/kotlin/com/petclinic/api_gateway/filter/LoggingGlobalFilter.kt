@@ -48,33 +48,4 @@ class LoggingGlobalFilter : GlobalFilter, Ordered {
 
     override fun getOrder(): Int = Ordered.LOWEST_PRECEDENCE
 }
-@Component
-class AuthHeaderDebugFilter : GlobalFilter {
-
-    override fun filter(
-        exchange: ServerWebExchange,
-        chain: GatewayFilterChain
-    ): Mono<Void> {
-
-        val auth = exchange.request.headers.getFirst("Authorization")
-        println("GATEWAY INCOMING Authorization = $auth")
-
-        return chain.filter(exchange)
-    }
-}
-
-@Component
-class OutgoingAuthDebugFilter : GlobalFilter {
-
-    override fun filter(
-        exchange: ServerWebExchange,
-        chain: GatewayFilterChain
-    ): Mono<Void> {
-
-        return chain.filter(exchange).doOnSubscribe {
-            val auth = exchange.request.headers.getFirst("Authorization")
-            println("GATEWAY OUTGOING Authorization = $auth")
-        }
-    }
-}
 

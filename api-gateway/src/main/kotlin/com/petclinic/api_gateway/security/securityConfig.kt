@@ -1,5 +1,6 @@
 package com.petclinic.api_gateway.security
 
+import org.springframework.beans.factory.annotation.Value
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.security.config.annotation.web.reactive.EnableWebFluxSecurity
@@ -12,6 +13,9 @@ import org.springframework.web.cors.reactive.UrlBasedCorsConfigurationSource
 @Configuration
 @EnableWebFluxSecurity
 class SecurityConfig {
+
+    @Value("\${spring.security.oauth2.resourceserver.jwt.jwk-set-uri}")
+    private lateinit var jwkSetUri: String
 
     @Bean
     fun corsConfigurationSource(): CorsConfigurationSource {
@@ -71,7 +75,7 @@ class SecurityConfig {
             // Remove OAuth2 login - we only want JWT resource server
             .oauth2ResourceServer { oauth2 ->
                 oauth2.jwt { jwt ->
-                    jwt.jwkSetUri("http://localhost:8084/oauth2/jwks")
+                    jwt.jwkSetUri(jwkSetUri)
                 }
             }
             // Remove redirect-based authentication
