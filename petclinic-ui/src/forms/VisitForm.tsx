@@ -98,8 +98,8 @@ const VisitForm: React.FC<Props> = ({ petId, visit, onSuccess }) => {
     try {
       const method = visit ? "PUT" : "POST";
       const url = visit
-        ? `http://localhost:8080/visits/${visit.id}`
-        : "http://localhost:8080/visits";
+        ? `/visits/${visit.id}`
+        : "/visits";
 
       const response = await fetch(url, {
         method,

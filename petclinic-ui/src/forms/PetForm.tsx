@@ -101,8 +101,8 @@ const PetForm: React.FC<Props> = ({ ownerId, pet, onSuccess }) => {
     try {
       const method = pet ? "PUT" : "POST";
       const url = pet
-        ? `http://localhost:8080/pets/${pet.id}`
-        : "http://localhost:8080/pets";
+        ? `/pets/${pet.id}`
+        : "/pets";
 
       const response = await fetch(url, {
         method,

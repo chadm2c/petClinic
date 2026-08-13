@@ -1,6 +1,6 @@
 import { useAuth } from "../auth/AuthContext";
 
-const GATEWAY_BASE_URL = "http://localhost:8080";
+const GATEWAY_BASE_URL = "";
 
 export async function apiFetch(
   path: string,

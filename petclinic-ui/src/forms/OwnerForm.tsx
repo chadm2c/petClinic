@@ -114,8 +114,8 @@ const OwnerForm: React.FC<Props> = ({ owner, onSuccess }) => {
     try {
       const method = owner ? "PUT" : "POST";
       const url = owner
-        ? `http://localhost:8080/owners/${owner.id}`
-        : "http://localhost:8080/owners";
+        ? `/owners/${owner.id}`
+        : "/owners";
 
       const response = await fetch(url, {
         method,
