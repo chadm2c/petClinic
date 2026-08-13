@@ -1,0 +1,3 @@
+CREATE DATABASE ownersdb;
+CREATE DATABASE petsdb;
+CREATE DATABASE visitsdb;

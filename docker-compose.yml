@@ -1,0 +1,125 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: petclinic-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./postgres-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  eureka-server:
+    build: ./eureka-server
+    container_name: petclinic-eureka
+    ports:
+      - "8761:8761"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/localhost/8761' 2>/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    depends_on:
+      config-server:
+        condition: service_healthy
+
+  config-server:
+    build: ./config-server
+    container_name: petclinic-config
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./config:/config:ro
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/localhost/8888' 2>/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  auth-service:
+    build: ./auth-service
+    container_name: petclinic-auth
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      config-server:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+
+  owners-service:
+    build: ./owners-service
+    container_name: petclinic-owners
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      config-server:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+
+  pets-service:
+    build: ./pets-service
+    container_name: petclinic-pets
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      config-server:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+
+  visits-service:
+    build: ./visits-service
+    container_name: petclinic-visits
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      config-server:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+
+  api-gateway:
+    build: ./api-gateway
+    container_name: petclinic-gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      config-server:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+      owners-service:
+        condition: service_started
+      pets-service:
+        condition: service_started
+      visits-service:
+        condition: service_started
+
+  petclinic-ui:
+    build: ./petclinic-ui
+    container_name: petclinic-ui
+    ports:
+      - "3000:80"
+    depends_on:
+      - api-gateway
+      - auth-service
+
+volumes:
+  postgres-data:
