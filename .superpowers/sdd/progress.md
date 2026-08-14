@@ -51,3 +51,20 @@
 - Root docker-compose.yml: 9 services, postgres with 3-DB init, ports 8761/8888/8080/3000 exposed
 - DEVIATION: hardened depends_on with TCP healthchecks (bash /dev/tcp, JRE lacks curl/wget) + service_healthy conditions — optional: config imports do NOT retry, so services must wait for config-server to actually listen; also added config-server dependency to api-gateway (it needs config for routes)
 - postgres-init/init-dbs.sql creates ownersdb/petsdb/visitsdb
+
+## Task 9: Smoke test — DONE (verification)
+- Full PKCE OAuth flow: authorize -> Spring login (reception/receppw) -> callback code -> token 200
+- GET /owners 200 (seeded), /api/owners/{id}/details aggregates pets, /api/pets/{id}/details aggregates visits (visitDate renders), POST /pets 200
+- All 9 containers Up; postgres/eureka/config healthy; 3 DBs created; config-server serves owners-service from file:/config; Eureka shows all 5 apps; health proxies {"status":"UP"}; no Authorization leaks in logs
+- BUG FIXED during smoke test (commit 20a6f66): aggregation hit owners-service:80 (LB ignored). Root cause: @LoadBalanced on an already-built WebClient bean is silently ignored by LoadBalancerWebClientBuilderBeanPostProcessor. Fix: export @LoadBalanced WebClient.Builder bean, build WebClient from it. Rebuilt gateway image; aggregation now resolves Eureka instance ports correctly.
+- Smoke script: C:\Users\imane\AppData\Local\Temp\opencode\smoke_test.py (CSRF-optional; unique pet name to avoid DB unique-constraint 500)
+
+## Step 8 regression — DONE
+- auth-service boots standalone via ./mvnw (no config-server) on port 18084, health endpoint responds; optional: config import correctly ignored locally
+
+## Final code review — DONE (whole branch, subagent)
+- Verdict: Ready to merge with minor cleanups. 0 Critical.
+- Accepted/noted: nginx shadows SPA routes on hard refresh (/owners returns JSON, not index.html) and /login serves Spring form not React LoginPage — inherent to same-origin API+SPA sharing /owners /pets /visits prefixes; clean fix requires /api prefix refactor that collides with aggregation controller paths; documented as limitation.
+- Accepted/noted: cold-start config import race (optional: import may fall back to local localhost DB urls if config-server slow) — fail-fast would break local-dev regression; healthchecks+depends_on mitigate.
+- Noted/out of scope: Swagger OAuth hardcoded localhost:8084 (auth-service port not published); pre-existing.
+- Fixed (commit c506154): removed dead gateway-client (committed plaintext secret, unused) from auth; removed eureka-server dead optional:configserver import + config/eureka-server.yml.
