@@ -11,11 +11,16 @@ class WebClientConfig {
 
     @Bean
     @LoadBalanced
-    fun webClient(): WebClient {
+    fun webClientBuilder(): WebClient.Builder {
+        return WebClient.builder()
+    }
+
+    @Bean
+    fun webClient(webClientBuilder: WebClient.Builder): WebClient {
         val oauth = ServerBearerExchangeFilterFunction()
 
-        return WebClient.builder()
-            .filter(oauth) // 🔑 forwards JWT automatically
+        return webClientBuilder
+            .filter(oauth) // forwards JWT automatically
             .build()
     }
 }
