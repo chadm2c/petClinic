@@ -53,23 +53,6 @@ class AuthorizationServerConfig {
     @Bean
     fun registeredClientRepository(): RegisteredClientRepository {
 
-        val gatewayClient = RegisteredClient.withId(UUID.randomUUID().toString())
-            .clientId("gateway-client")
-            .clientSecret("{noop}gateway-secret")
-            .authorizationGrantType(AuthorizationGrantType.AUTHORIZATION_CODE)
-            .authorizationGrantType(AuthorizationGrantType.REFRESH_TOKEN)
-            .redirectUri("http://localhost:8080/login/oauth2/code/gateway")
-            .scope("read")
-            .scope("write")
-            .clientSettings(
-                ClientSettings.builder()
-                    .requireAuthorizationConsent(false)
-                    .requireProofKey(false)
-                    .build()
-            )
-
-            .build()
-
         val swaggerClient = RegisteredClient.withId(UUID.randomUUID().toString())
             .clientId("swagger-client")
             .clientAuthenticationMethod(ClientAuthenticationMethod.NONE)
@@ -105,7 +88,7 @@ class AuthorizationServerConfig {
             )
             .build()
 
-        return InMemoryRegisteredClientRepository(gatewayClient, swaggerClient, frontendClient)
+        return InMemoryRegisteredClientRepository(swaggerClient, frontendClient)
     }
 
     @Bean
