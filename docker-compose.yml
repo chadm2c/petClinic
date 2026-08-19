@@ -3,13 +3,13 @@ services:
     image: postgres:16-alpine
     container_name: petclinic-postgres
     environment:
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-changeme}
     volumes:
       - postgres-data:/var/lib/postgresql/data
       - ./postgres-init:/docker-entrypoint-initdb.d:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -45,8 +45,8 @@ services:
     build: ./auth-service
     container_name: petclinic-auth
     environment:
-      POSTGRES_USER: ${POSTGRES_USER}
-      DB_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-changeme}
     depends_on:
       config-server:
         condition: service_healthy
@@ -57,8 +57,8 @@ services:
     build: ./owners-service
     container_name: petclinic-owners
     environment:
-      POSTGRES_USER: ${POSTGRES_USER}
-      DB_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-changeme}
     depends_on:
       postgres:
         condition: service_healthy
@@ -71,8 +71,8 @@ services:
     build: ./pets-service
     container_name: petclinic-pets
     environment:
-      POSTGRES_USER: ${POSTGRES_USER}
-      DB_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-changeme}
     depends_on:
       postgres:
         condition: service_healthy
@@ -85,8 +85,8 @@ services:
     build: ./visits-service
     container_name: petclinic-visits
     environment:
-      POSTGRES_USER: ${POSTGRES_USER}
-      DB_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-changeme}
     depends_on:
       postgres:
         condition: service_healthy

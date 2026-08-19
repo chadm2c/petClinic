@@ -1,7 +1,32 @@
+# IDE / editor
 .idea/
 *.iml
+*.iws
+*.ipr
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build outputs
 **/target/
+**/build/
 node_modules/
+
+# Maven wrapper jar
+maven-wrapper.jar
+
+# Environment / secrets
 .env
+.env.local
+.env.*.local
+
+# Logs
 *.log
+
+# Superpowers workflow artifacts
+.superpowers/
+
+# Git worktrees created for feature work
 .worktrees/
