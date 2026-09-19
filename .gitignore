@@ -27,6 +27,7 @@ maven-wrapper.jar
 
 # Superpowers workflow artifacts
 .superpowers/
+docs/
 
 # Git worktrees created for feature work
 .worktrees/
